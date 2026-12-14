@@ -81,6 +81,7 @@
         "group": "FAQ",
         "pages": [
           "faq/orders",
+          "faq/account-login",
           "faq/refunds",
           "faq/support-and-privacy"
         ]
