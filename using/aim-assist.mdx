@@ -42,7 +42,7 @@ The top row of **Aim Profiles** shows the gun you are holding and which profile 
 ## How to tune tracking
 
 - **Bubble Size** — How far Aim Assist can reach. Larger means a wider pull area.
-- **Display Aim Bubble** — Draw the bubble on the overlay so you can see the range. The bubble is red when no target is in reach, yellow when a selected hitbox you can aim at is inside it, and green while you hold a bind on that target.
+- **Show Aim Bubble** — Draw the bubble on the overlay so you can see the range. The bubble is red when no target is in reach, yellow when a selected hitbox you can aim at is inside it, and green while you hold a bind on that target.
 - **Strength** — How hard the crosshair is pulled toward the target inside the bubble.
 - **Stickiness** — How firmly Aim Assist stays on the hitbox after it locks.
 
@@ -87,17 +87,17 @@ Recoil Compensation doesn't need a target in the bubble. It counters your spray 
   </Step>
 </Steps>
 
+## Trigger
+
+**Trigger** sits on **Aim Assist** and starts off. When you turn it on, it fires without a bind when an enemy is under your crosshair and respects **Target Through Walls**.
+
+- **Reaction Delay** — Delay in milliseconds before firing.
+- **Burst** — Number of shots per trigger.
+- **Burst Gap** — Delay in milliseconds between shots when **Burst** is more than 1.
+
 ## Fast Visibility Filter
 
-**Fast Visibility Filter** is on **Aim Assist**. It gives you a faster visibility check when TraceShape is on.
-
-- **Enable TraceShape** — Use the game engine line of sight for aim and ESP colors when it is available. Faster and more exact than the spotted mask.
-- **Smoke Occlusion** — When TraceShape is on, treat active smokes as blocking line of sight.
-- **Status** — Shows whether TraceShape is off, scanning, waiting for a match, ready, or disabled.
-
-<Warning>
-  Test TraceShape in a local bot match first. If NinjaHackz crashes while TraceShape is on, the next launch starts it off (safe-off).
-</Warning>
+**Fast Visibility Filter** (**Enable TraceShape**, **Smoke Occlusion**, and **Status**) lives on **Extras**. See [Extras](/using/extras).
 
 <Note>
   Teammate filtering is automatic. In normal team modes Aim Assist targets enemies only. In deathmatch, workshop/custom, and free-for-all, it can target all players.

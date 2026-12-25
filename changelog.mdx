@@ -11,6 +11,36 @@ keywords:
 
 Download the latest build from your [account dashboard](https://ninjahackz.com/dashboard/).
 
+<Update label="2026-12-25" tags={["Update"]} description="v5.9.0">
+  ## NinjaHackz 5.9.0 In-app reports, 18 languages, Trigger, and new visuals
+
+  ### New
+
+  - You can send bug reports and ideas straight from **Account** → **Help** → **Report Issue** without opening a browser or creating a support ticket.
+  - You can save a diagnostics folder to your Desktop in one click from **Account** → **Help** → **Save diagnostics**.
+  - The loader, menu, dialogs, and first-run tips now support 18 languages, following your Windows language on first run or letting you switch anytime under **Account** → **Language**.
+  - **Aim Assist** adds **Trigger** with configurable **Reaction Delay**, **Burst**, and **Burst Gap** to fire when a target crosses your crosshair.
+  - **Visuals** adds **Visual Sounds** and **Ring ESP** so you can spot nearby footsteps and other sounds around your view (only one can be on at a time).
+  - **Extras** adds **Hit Damage** (with **Cumulative** or **Sequence** mode) and **Spectator List**.
+  - **Config** adds **Save settings**, **Load settings**, **Copy config**, and **Paste config** alongside `.nhcfg` export and import.
+
+  ### Improved
+
+  - **Fast Visibility Filter** (**Enable TraceShape** and **Smoke Occlusion**) moves from **Aim Assist** to **Extras**, and **Cash Display** on **Extras** is now labeled **Money**.
+  - The menu scales down and centers itself on smaller displays instead of clipping the sidebar and right-hand controls, and modal dialogs dim the menu behind them.
+  - Color pickers now open directly under their swatch and stay on screen, disabled controls stay dimmed with a hover hint naming the parent toggle, and **Deactivate this PC** moves to a quiet link at the bottom of **Account**.
+  - The Radar mini-preview is removed to keep the **Radar** tab clean; all Radar settings stay the same.
+  - When the automatic scan fails after a recent CS2 update, the loader now offers **Check for updates** and **Troubleshooting** right beside **Use Built-in Offsets** and **Exit**.
+
+  ### Fixed
+
+  - Closing the menu with the menu toggle key or the title-bar hide button now saves recent changes right away instead of risking lost edits on an unexpected exit.
+  - Chams and grenade trajectories shut down cleanly when a match ends instead of staying active out of match.
+  - Planted bomb Chams no longer highlight another object or player after the bomb explodes or is defused, and no longer stay unhighlighted if the bomb isn't ready on the first check.
+  - Radar enemy blips now point in the right direction on first sight instead of starting from a default angle.
+  - Dropped items no longer stay hidden for the rest of a match after a brief read miss.
+</Update>
+
 <Update label="2026-11-19" tags={["Update"]} description="v5.8.5">
   ## NinjaHackz 5.8.5 Automatic scan works again after a CS2 update
 
