@@ -37,7 +37,7 @@ Enable only the elements you want:
 
 - **Frame** — Box around the player.
 - **Skeleton** — Bone lines.
-- **Head Circle** — Circle on the head.
+- **Head Circle** — Circle on the head. It's available only while **Skeleton** is on.
 - **Player Tag** — Name or tag.
 - **Distance** — Distance to the player.
 - **Health Bar** and **Armor Bar** — Current health and armor.
@@ -45,8 +45,20 @@ Enable only the elements you want:
 - **Ammo Count** — Remaining ammo bar under the frame when it is available.
 
 <Tip>
-  Start with **Frame**, **Head Circle**, and **Health Bar**, then add **Skeleton** or **Player Tag** if you still need them.
+  Start with **Frame**, **Skeleton**, and **Health Bar**, then add **Head Circle** or **Player Tag** if you still need them.
 </Tip>
+
+## Ring ESP
+
+**Ring ESP** sits in the left column under the Frame and Skeleton card and starts off. Turn it on to draw red rings around your view toward nearby enemies. Closer enemies get tighter, brighter rings, and farther ones get wider, softer rings. **Range** sets how close an enemy has to be, from **1** to **156** m.
+
+## Visual Sounds
+
+**Visual Sounds** sits in the right column under **Chams** and starts off. Turn it on to see where nearby enemy sounds come from. A blue arc marks a footstep and a pale arc marks another nearby sound, pulsing around your view from the sound's direction. **Range** sets how close a sound has to be, from **1** to **156** m.
+
+<Note>
+  Only one of **Ring ESP** and **Visual Sounds** can be on at a time.
+</Note>
 
 ## Chams
 
@@ -58,7 +70,7 @@ Enable only the elements you want:
 
 <Steps>
   <Step title="Enable Chams">
-    Turn on **Enable Chams**. The left color on that row is visible players. The right color is players behind a wall.
+    Turn on **Enable Chams**. The left swatch on that row is visible players. The right swatch is players behind a wall.
   </Step>
   <Step title="Pick a Material">
     Choose **Material**: **Latex**, **Flat**, or **Metallic**.
@@ -67,13 +79,16 @@ Enable only the elements you want:
     Turn on **Carried Items** to paint weapons, grenades, and the bomb those players carry. A carried defuse kit also takes the item color. Set the item color on that row.
   </Step>
   <Step title="Optional Dropped Items">
-    Turn on **Dropped Items** to paint weapons, grenades, kits, and the dropped or planted bomb through walls. Set the color on that row.
+    Turn on **Dropped Items** to paint weapons, grenades, kits, and the dropped bomb through walls. Set the color on that row.
+  </Step>
+  <Step title="Optional Planted Bomb">
+    Turn on **Planted Bomb** to paint the planted bomb through walls. It starts off. The left swatch on that row is the planted bomb, and the right swatch is the bomb while it's being defused.
   </Step>
 </Steps>
 
 While **Enable Chams** is on, **Frame**, **Skeleton**, and **Head Circle** stay hidden. Chams range follows **Wall-Hack Range**.
 
-Chams and TraceShape settings save with your config. After a clean quit while CS2 is still running, those enables restore on the next launch. If CS2 closes while the overlay is attached, **Enable Chams** turns off and that off state is saved. If NinjaHackz crashes or you kill the process while chams or TraceShape is on, the next launch starts that toggle off (safe-off).
+Chams and TraceShape settings save with your config. After a clean quit while CS2 is still running, those enables restore on the next launch. If CS2 closes while the overlay is attached, **Enable Chams** turns off and that off state is saved. If NinjaHackz crashes or you kill the process while chams or TraceShape is on, the next launch starts that toggle off (safe-off). **Visuals** then shows **Chams turned off after a crash.**
 
 <Note>
   Chams are drawn in the game. **Bypass Screen Capture** doesn't hide them.
