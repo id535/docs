@@ -16,29 +16,35 @@ Download the latest build from your [account dashboard](https://ninjahackz.com/d
 
   ### New
 
-  - You can send bug reports and ideas straight from **Account** → **Help** → **Report Issue** without opening a browser or creating a support ticket.
-  - You can save a diagnostics folder to your Desktop in one click from **Account** → **Help** → **Save diagnostics**.
-  - The loader, menu, dialogs, and first-run tips now support 18 languages, following your Windows language on first run or letting you switch anytime under **Account** → **Language**.
-  - **Aim Assist** adds **Trigger** with configurable **Reaction Delay**, **Burst**, and **Burst Gap** to fire when a target crosses your crosshair.
-  - **Visuals** adds **Visual Sounds** and **Ring ESP** so you can spot nearby footsteps and other sounds around your view (only one can be on at a time).
-  - **Extras** adds **Hit Damage** (with **Cumulative** or **Sequence** mode) and **Spectator List**.
-  - **Config** adds **Save settings**, **Load settings**, **Copy config**, and **Paste config** alongside `.nhcfg` export and import.
+  - You can send an **Idea**, **Bug**, or **Urgent** report from **Account** → **Help** → **Report Issue** without opening a browser.
+  - You can save a diagnostics folder in one click from **Account** → **Help** → **Save diagnostics**. It goes to your Desktop, or you pick a folder if the Desktop isn't available.
+  - The loader, menu, dialogs, and first-run tips support 18 languages. On first run the language follows your Windows UI language, and you can switch it anytime under **Account** → **Language**.
+  - **Aim Assist** adds **Trigger**, which starts off and fires when an enemy is under your crosshair, with **Reaction Delay**, **Burst**, and **Burst Gap**. It works even when the master **Aim Assist** toggle is off.
+  - **Visuals** adds **Ring ESP**, which draws red rings around your view toward nearby enemies, and **Visual Sounds**, which marks enemy footsteps with a blue arc and other nearby enemy sounds with a pale arc. Only one of the two can be on at a time.
+  - **Extras** adds **Hit Damage**, which shows floating damage numbers in **Cumulative** or **Sequence** mode, and **Spectator List**, which lists players who are spectating you.
+  - **Config** adds **Save settings** and **Load settings** for your setup on this PC, plus **Copy config** and **Paste config** next to `.nhcfg` export and import.
+  - **Chams** adds a **Planted Bomb** toggle, which starts off, with separate colors for the planted bomb and for the bomb while it's being defused.
+  - **Grenade Trajectory** adds **Bounce** and **End** rows, so you can change the colors of the bounce marks and the end mark.
 
   ### Improved
 
-  - **Fast Visibility Filter** (**Enable TraceShape** and **Smoke Occlusion**) moves from **Aim Assist** to **Extras**, and **Cash Display** on **Extras** is now labeled **Money**.
-  - The menu scales down and centers itself on smaller displays instead of clipping the sidebar and right-hand controls, and modal dialogs dim the menu behind them.
-  - Color pickers now open directly under their swatch and stay on screen, disabled controls stay dimmed with a hover hint naming the parent toggle, and **Deactivate this PC** moves to a quiet link at the bottom of **Account**.
-  - The Radar mini-preview is removed to keep the **Radar** tab clean; all Radar settings stay the same.
-  - When the automatic scan fails after a recent CS2 update, the loader now offers **Check for updates** and **Troubleshooting** right beside **Use Built-in Offsets** and **Exit**.
+  - **Fast Visibility Filter** (**Enable TraceShape**, **Smoke Occlusion**, and **Status**) moves from **Aim Assist** to **Extras**, **Cash Display** on **Extras** is now labeled **Money**, and **Display Aim Bubble** on **Aim Assist** is now labeled **Show Aim Bubble**.
+  - The planted bomb has its own **Planted Bomb** toggle under **Chams**. In 5.8.5, **Dropped Items** painted it, and **Dropped Items** now paints only dropped weapons, grenades, kits, and the dropped bomb.
+  - With **Show Trajectory** on, the path stays on screen after you throw and follows your grenade until it stops or goes off. In 5.8.5 the path disappeared as soon as you threw.
+  - The **Money** overlay lists each player's name with their money in green, and spent amounts when **Show cash spent** is on, instead of a tree with **Account** and **This Round/ Total** rows.
+  - The Radar overlay follows your current CS2 radar scale settings and reads each map's own radar scale, so blips line up better, including on workshop maps. Blips also move more smoothly.
+  - The menu scales down and stays centered when it doesn't fit your screen, instead of being cut off, and dialogs dim the menu behind them.
+  - Color pickers open under their swatch and stay on screen, and hovering a disabled control shows which toggle to turn on.
+  - **Deactivate this PC** is now a link at the bottom of **Account**. In 5.8.5 it was a **Deactivate** button next to **This PC** on the License card.
+  - The first-run welcome card also names the default aim binds, **Left Mouse** and **Left Shift**, and reminds you to use **Windowed** or **Fullscreen Windowed** in CS2.
+  - On **Visuals**, the **Preview** can switch between the **Occluded** and **Visible** colors, and **Head Circle** is available only while **Skeleton** is on.
+  - When the automatic scan fails, the loader says CS2 likely updated and a newer build may be needed. It adds a **Check for updates** button, which opens your account dashboard, and a **Troubleshooting** link, which opens these docs.
 
   ### Fixed
 
-  - Closing the menu with the menu toggle key or the title-bar hide button now saves recent changes right away instead of risking lost edits on an unexpected exit.
-  - Chams and grenade trajectories shut down cleanly when a match ends instead of staying active out of match.
-  - Planted bomb Chams no longer highlight another object or player after the bomb explodes or is defused, and no longer stay unhighlighted if the bomb isn't ready on the first check.
-  - Radar enemy blips now point in the right direction on first sight instead of starting from a default angle.
+  - When a match ends, Chams and grenade trajectories shut down instead of staying active outside the match.
   - Dropped items no longer stay hidden for the rest of a match after a brief read miss.
+  - Recoil Compensation applies your **Recoil Compensation** strength once. In 5.8.5 the strength was applied twice, so spray was countered less than the slider set.
 </Update>
 
 <Update label="2026-11-19" tags={["Update"]} description="v5.8.5">
