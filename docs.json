@@ -4,7 +4,8 @@
   "name": "NinjaHackz",
   "logo": {
     "light": "https://media.brand.dev/58777987-f3a1-4df2-a394-337095e00d53.svg",
-    "dark": "https://media.brand.dev/58777987-f3a1-4df2-a394-337095e00d53.svg"
+    "dark": "https://media.brand.dev/58777987-f3a1-4df2-a394-337095e00d53.svg",
+    "href": "https://ninjahackz.com/"
   },
   "favicon": {
     "light": "https://media.brand.dev/799a7f12-71d9-47a6-a2c9-b3e85142e844.svg",
