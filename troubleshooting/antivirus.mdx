@@ -25,4 +25,39 @@ The NinjaHackz app isn't code-signed, so some antivirus tools may flag it. A war
   Only allow or restore a file in your antivirus if you downloaded it from your account dashboard. If you're not sure, ask support first.
 </Warning>
 
+## Allow a file in Windows Defender
+
+If Microsoft Defender Antivirus blocks or quarantines NinjaHackz, you can allow it from Protection history:
+
+<Steps>
+  <Step title="Open Protection history">
+    Open **Windows Security**, go to **Virus & threat protection**, then select **Protection history**.
+  </Step>
+  <Step title="Find the NinjaHackz entry">
+    Select the entry for the NinjaHackz `.exe`.
+  </Step>
+  <Step title="Allow the file">
+    Select **Actions**, then **Allow on device** (or **Restore** if the file was quarantined).
+  </Step>
+</Steps>
+
+## Windows 11 Smart App Control
+
+On Windows 11, Smart App Control may show a message that NinjaHackz is blocked and waiting for Microsoft to check the app. This happens because the `.exe` isn't code-signed. Unlike Microsoft Defender Antivirus, Smart App Control has no option to allow a single app.
+
+To run NinjaHackz, turn Smart App Control off:
+
+<Steps>
+  <Step title="Open Smart App Control settings">
+    Open **Windows Security**, go to **App & browser control**, then select **Smart App Control settings**.
+  </Step>
+  <Step title="Turn it off">
+    Select **Off**, then confirm.
+  </Step>
+</Steps>
+
+<Warning>
+  You can't turn Smart App Control back on later without resetting or reinstalling Windows.
+</Warning>
+
 See section 13 of the [Terms of Service](https://ninjahackz.com/terms/).
