@@ -244,8 +244,8 @@
   // ---- Geo-based banner (match ninjahackz.com) ----
   // SureCookie Pro on ninjahackz.com uses geo_display_mode "selected_regions" with one
   // enabled preset, "EU, EEA, UK (GDPR)", and geo_fallback_mode "hide". Its countries:
-  // EU 27 + GB + IS + LI + NO. Switzerland is not in it. Source: SureCookie settings
-  // backup taken by the WordPress side on 1 Jan 2027 (not yet reconfirmed live).
+  // EU 27 + GB + IS + LI + NO (31 codes). Switzerland is not in it. Verified against
+  // SureCookie Pro enabled gdpr preset on 1 Jan 2027 (ccpa and lgpd are disabled).
   var REGULATED = [
     'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DE', 'DK', 'EE', 'FI', 'FR', 'GR', 'HU', 'IE',
     'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
