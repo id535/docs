@@ -1,0 +1,79 @@
+/* Match the colors and spacing used on ninjahackz.com. */
+:root {
+  --text-main-base: #d4d4d4;
+  --text-main-weak: #a3a3a3;
+  --text-main-strong: #ffffff;
+}
+
+[data-layout-item="navbar-primary"] {
+  background-color: #ffffff;
+  color: #000000;
+  border-radius: 6px;
+}
+
+[data-layout-item="navbar-primary"]:hover {
+  background-color: #f0f0f0;
+  color: #000000;
+}
+
+[data-layout-item="page-title"],
+[data-layout-item="content"] :is(h1, h2, h3, h4, h5, h6) {
+  color: #ffffff;
+}
+
+[data-layout-item="content"] :is(p, [data-component-item="list"]),
+[data-layout-item="page-description"],
+[data-layout-item="footer-link"] {
+  color: #d4d4d4;
+}
+
+[data-component-item="card"] {
+  background-color: #08080a;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+
+[data-component-item="card"]:hover {
+  background-color: #0a0a0a;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+[data-component-item="card"]:has(a:focus-visible) {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+[data-component-item="card-description"],
+[data-component-item="card-description"] p {
+  color: #a3a3a3;
+}
+
+[data-component-item="alert"]:is([data-variant="info"], [data-variant="default"]) {
+  background-color: #08080a;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  color: #d4d4d4;
+}
+
+[data-component-item="alert"]:is([data-variant="info"], [data-variant="default"])
+  :is([data-component-item="alert-title"], [data-component-item="alert-icon"]) {
+  color: #ffffff;
+}
+
+[data-component-item="alert"]:is([data-variant="info"], [data-variant="default"])
+  [data-component-item="alert-description"] {
+  color: #d4d4d4;
+}
+
+[data-layout-item="content"] [data-component-item="link"] {
+  color: #ffffff;
+}
+
+[data-layout-item="content"]
+  [data-component-item="alert"]:not([data-variant="info"], [data-variant="default"])
+  [data-component-item="link"] {
+  color: inherit;
+}
+
+[data-layout-item="footer"] {
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  padding-top: 2rem;
+}
