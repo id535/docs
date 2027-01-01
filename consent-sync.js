@@ -240,6 +240,133 @@
     try { sessionStorage.setItem(RELOAD_GUARD, v); } catch (e) {}
   }
 
+
+  // ---- Geo-based banner (match ninjahackz.com) ----
+  // SureCookie Pro on ninjahackz.com uses geo_display_mode "selected_regions" with one
+  // enabled preset, "EU, EEA, UK (GDPR)", and geo_fallback_mode "hide". Its countries:
+  // EU 27 + GB + IS + LI + NO. Switzerland is not in it. Source: SureCookie settings
+  // backup taken by the WordPress side on 1 Jan 2027 (not yet reconfirmed live).
+  var REGULATED = [
+    'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DE', 'DK', 'EE', 'FI', 'FR', 'GR', 'HU', 'IE',
+    'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+    'GB', 'IS', 'LI', 'NO',
+  ];
+  // Same-origin Cloudflare trace on docs.ninjahackz.com; the "loc=" line is the country.
+  var GEO_URL = '/cdn-cgi/trace';
+  var GEO_TIMEOUT_MS = 1500;
+  var GEO_CACHE = 'nh_consent_geo';
+  var AUTO_KEY = 'nh_consent_auto';
+  var HIDE_STYLE_ID = 'nh-consent-geo-hide';
+
+  function isRegulated(country) {
+    return REGULATED.indexOf(country) !== -1;
+  }
+
+  function readAuto() {
+    try {
+      var raw = window.localStorage.getItem(AUTO_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object' || !isFinite(Number(o.c15tTime))) return null;
+      return o;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeAuto(country, c15tTime) {
+    try {
+      window.localStorage.setItem(
+        AUTO_KEY,
+        JSON.stringify({ country: country, time: Math.floor(Date.now() / 1000), c15tTime: c15tTime })
+      );
+    } catch (e) {}
+  }
+
+  function clearAuto() {
+    try { window.localStorage.removeItem(AUTO_KEY); } catch (e) {}
+  }
+
+  // A stored c15t choice counts as explicit unless it is the one the auto-grant wrote.
+  function isAutoLocal(local) {
+    var a = readAuto();
+    return !!(a && local && Number(a.c15tTime) === Number(local.timeMs));
+  }
+
+  function clearC15t() {
+    try { window.localStorage.removeItem(C15T_KEY); } catch (e) {}
+    var cookie = C15T_KEY + '=; path=/; max-age=0; SameSite=Lax';
+    if (location.protocol === 'https:') cookie += '; Secure';
+    document.cookie = cookie;
+  }
+
+  // Hide the c15t banner while the country lookup runs, so visitors outside the
+  // regulated regions don't see it flash. Removed once the lookup settles.
+  function hideBannerWhilePending() {
+    if (document.getElementById(HIDE_STYLE_ID)) return;
+    var st = document.createElement('style');
+    st.id = HIDE_STYLE_ID;
+    st.textContent =
+      '#c15t-banner,[id^="c15t-banner"],[data-testid="cookie-banner"],[aria-labelledby="c15t-banner-title"]{visibility:hidden!important}';
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function unhideBanner() {
+    var st = document.getElementById(HIDE_STYLE_ID);
+    if (st && st.parentNode) st.parentNode.removeChild(st);
+  }
+
+  function geoCacheGet() {
+    try {
+      var v = sessionStorage.getItem(GEO_CACHE);
+      return v && /^[A-Z]{2}$/.test(v) ? v : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  function geoCacheSet(country) {
+    try { sessionStorage.setItem(GEO_CACHE, country); } catch (e) {}
+  }
+
+  // Resolves to a two-letter country code, or null when unknown, failed or timed out.
+  function lookupCountry() {
+    var cached = geoCacheGet();
+    if (cached) return Promise.resolve(cached);
+    return new Promise(function (resolve) {
+      var done = false;
+      var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        if (ctrl) ctrl.abort();
+        resolve(null);
+      }, GEO_TIMEOUT_MS);
+      function finish(country) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        if (country) geoCacheSet(country);
+        resolve(country);
+      }
+      try {
+        fetch(GEO_URL, { credentials: 'omit', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+          .then(function (res) {
+            if (!res.ok) throw new Error('geo_http_' + res.status);
+            return res.text();
+          })
+          .then(function (text) {
+            var m = /(?:^|\n)loc=([A-Z]{2})(?:\n|$)/.exec(text || '');
+            var c = m ? m[1] : null;
+            // XX = unknown, T1 = Tor. Treat both as unknown.
+            if (c === 'XX' || c === 'T1') c = null;
+            finish(c);
+          })
+          .catch(function () { finish(null); });
+      } catch (e) {
+        finish(null);
+      }
+    });
+  }
+
   // ---- Sync ----
   var lastLocal = readC15t();
 
@@ -247,40 +374,112 @@
     return local ? local.timeMs + '|' + local.measurement + '|' + local.marketing : '';
   }
 
+  function reloadOnce(key) {
+    if (guardGet() !== key) {
+      guardSet(key);
+      location.reload();
+      return true;
+    }
+    return false;
+  }
+
+  function applyShared(shared, local) {
+    updateConsent(shared.state);
+    clearAuto();
+    var matches = local && sameState(local.state, shared.state);
+    if (!matches) {
+      writeC15t(shared.state, Math.round(shared.ts * 1000), local && local.subjectId);
+      lastLocal = readC15t();
+    }
+    // c15t reads storage when it starts and keeps it in memory. If the banner
+    // is already on screen, or c15t already loaded a different choice (which
+    // also decides whether Mintlify injects GTM), reload once so it re-reads.
+    // Always reload once after rewriting c15t: c15t may already have started
+    // with no stored choice and show the banner a moment later.
+    if (!matches && guardGet() !== String(shared.ts)) {
+      guardSet(String(shared.ts));
+      location.reload();
+      return;
+    }
+  }
+
+  var geoPending = false;
+
   function syncOnLoad() {
     var shared = readShared();
     var local = readC15t();
     lastLocal = local;
+    var autoLocal = isAutoLocal(local);
+    var explicitLocal = autoLocal ? null : local;
 
     if (shared) {
-      var localSec = local ? local.timeMs / 1000 : 0;
-      if (!local || shared.ts > localSec) {
-        // Shared choice is newer (or the only one): apply it.
-        updateConsent(shared.state);
-        var matches = local && sameState(local.state, shared.state);
-        if (!matches) {
-          writeC15t(shared.state, Math.round(shared.ts * 1000), local && local.subjectId);
-          lastLocal = readC15t();
-        }
-        // c15t reads storage when it starts and keeps it in memory. If the banner
-        // is already on screen, or c15t already loaded a different choice (which
-        // also decides whether Mintlify injects GTM), reload once so it re-reads.
-        // Always reload once after rewriting c15t: c15t may already have started
-        // with no stored choice and show the banner a moment later.
-        if (!matches && guardGet() !== String(shared.ts)) {
-          guardSet(String(shared.ts));
-          location.reload();
-          return;
-        }
+      var localSec = explicitLocal ? explicitLocal.timeMs / 1000 : 0;
+      if (!explicitLocal || shared.ts > localSec) {
+        // Shared choice is newer (or the only one): apply it. Explicit choices win.
+        applyShared(shared, local);
         return;
       }
     }
 
-    if (local) {
+    if (explicitLocal) {
       // Local docs choice is newer, or there is no shared choice yet.
-      updateConsent(local.state);
-      if (!shared || local.timeMs / 1000 > shared.ts) writeShared(local.state);
+      clearAuto();
+      updateConsent(explicitLocal.state);
+      if (!shared || explicitLocal.timeMs / 1000 > shared.ts) writeShared(explicitLocal.state);
+      return;
     }
+
+    // No explicit choice on either site. Decide by country.
+    if (autoLocal) {
+      // Already auto-granted earlier. Keep it granted while the lookup confirms
+      // the visitor is still outside the regulated regions.
+      updateConsent(local.state);
+    } else {
+      hideBannerWhilePending();
+    }
+    geoPending = true;
+    lookupCountry().then(function (country) {
+      geoPending = false;
+      // A choice may have arrived while the lookup ran.
+      var sharedNow = readShared();
+      var localNow = readC15t();
+      if (sharedNow || (localNow && !isAutoLocal(localNow))) {
+        unhideBanner();
+        syncOnLoad();
+        return;
+      }
+      if (country && !isRegulated(country)) {
+        autoGrant(country, localNow);
+        unhideBanner();
+        return;
+      }
+      // Regulated, unknown, or lookup failed: behave as before and show the banner.
+      if (localNow && isAutoLocal(localNow)) {
+        clearC15t();
+        clearAuto();
+        lastLocal = null;
+        if (!reloadOnce('geo-revoke')) unhideBanner();
+        return;
+      }
+      unhideBanner();
+    });
+  }
+
+  function autoGrant(country, local) {
+    var granted = stateFrom(true, true);
+    updateConsent(granted);
+    if (local && isAutoLocal(local) && sameState(local.state, granted)) {
+      lastLocal = local;
+      return; // already stored; nothing to rewrite, no reload
+    }
+    var t = Date.now();
+    writeAuto(country, t);
+    writeC15t(granted, t, local && local.subjectId);
+    lastLocal = readC15t();
+    // Never write nh_consent for an automatic grant.
+    // c15t already started with no stored choice, so reload once for it to read
+    // the grant (which also lets Mintlify inject GTM).
+    reloadOnce('geo-auto');
   }
 
   // The visitor decides or changes a choice on the docs banner: c15t writes a new
@@ -292,6 +491,8 @@
     lastLocal = local;
     if (!local) return; // cleared; nothing to mirror
     if (previous && local.timeMs === previous.timeMs) return;
+    if (isAutoLocal(local)) return; // our own automatic grant, not a choice
+    clearAuto(); // a change made in the banner or preferences is explicit
     updateConsent(local.state);
     writeShared(local.state);
   }
