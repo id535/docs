@@ -3,33 +3,37 @@
   "theme": "mint",
   "name": "NinjaHackz",
   "logo": {
-    "light": "https://media.brand.dev/58777987-f3a1-4df2-a394-337095e00d53.svg",
-    "dark": "https://media.brand.dev/58777987-f3a1-4df2-a394-337095e00d53.svg",
+    "light": "/logo/ninjahackz-horizontal-light.svg",
+    "dark": "/logo/ninjahackz-horizontal-light.svg",
     "href": "https://ninjahackz.com/"
   },
-  "favicon": {
-    "light": "https://media.brand.dev/799a7f12-71d9-47a6-a2c9-b3e85142e844.svg",
-    "dark": "https://media.brand.dev/799a7f12-71d9-47a6-a2c9-b3e85142e844.svg"
-  },
+  "favicon": "/favicon.png",
   "colors": {
-    "primary": "#23a86e",
-    "light": "#23a86e",
-    "dark": "#23a86e"
+    "primary": "#FFFFFF",
+    "light": "#FFFFFF",
+    "dark": "#FFFFFF"
+  },
+  "fonts": {
+    "family": "Inter"
   },
   "navbar": {
     "primary": {
       "type": "button",
-      "label": "Get Started",
-      "href": "https://ninjahackz.com"
+      "label": "See pricing",
+      "href": "https://ninjahackz.com/#pricing"
     },
     "links": [
       {
-        "label": "Home",
-        "href": "https://ninjahackz.com/"
+        "label": "Features",
+        "href": "https://ninjahackz.com/#features"
       },
       {
-        "label": "Docs",
-        "href": "/"
+        "label": "Pricing",
+        "href": "https://ninjahackz.com/#pricing"
+      },
+      {
+        "label": "My Account",
+        "href": "https://ninjahackz.com/dashboard/"
       },
       {
         "label": "Changelog",
@@ -111,7 +115,82 @@
     ]
   },
   "footer": {
+    "socials": {
+      "website": "https://ninjahackz.com/",
+      "youtube": "https://www.youtube.com/channel/UCr-RuhFQT0nGEc26FJ8I6Xg"
+    },
     "links": [
+      {
+        "header": "Product",
+        "items": [
+          {
+            "label": "Features",
+            "href": "https://ninjahackz.com/#features"
+          },
+          {
+            "label": "Pricing",
+            "href": "https://ninjahackz.com/#pricing"
+          },
+          {
+            "label": "My Account",
+            "href": "https://ninjahackz.com/dashboard/"
+          },
+          {
+            "label": "Download and setup",
+            "href": "/download-and-setup"
+          },
+          {
+            "label": "About",
+            "href": "https://ninjahackz.com/about/"
+          }
+        ]
+      },
+      {
+        "header": "Docs",
+        "items": [
+          {
+            "label": "Getting started",
+            "href": "/getting-started"
+          },
+          {
+            "label": "Using NinjaHackz",
+            "href": "/using/overview"
+          },
+          {
+            "label": "License keys",
+            "href": "/license-keys"
+          },
+          {
+            "label": "Changelog",
+            "href": "/changelog"
+          },
+          {
+            "label": "Blog",
+            "href": "https://ninjahackz.com/blog/"
+          }
+        ]
+      },
+      {
+        "header": "Support",
+        "items": [
+          {
+            "label": "Contact support",
+            "href": "https://ninjahackz.com/support-portal/"
+          },
+          {
+            "label": "Support and privacy FAQ",
+            "href": "/faq/support-and-privacy"
+          },
+          {
+            "label": "Account login",
+            "href": "/faq/account-login"
+          },
+          {
+            "label": "Troubleshooting",
+            "href": "/troubleshooting/start"
+          }
+        ]
+      },
       {
         "header": "Legal",
         "items": [
@@ -126,6 +205,10 @@
           {
             "label": "Cookie Policy",
             "href": "https://ninjahackz.com/cookie-policy/"
+          },
+          {
+            "label": "Refund policy",
+            "href": "/faq/refunds"
           },
           {
             "label": "Legal information",
