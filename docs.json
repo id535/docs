@@ -92,6 +92,7 @@
       {
         "group": "Troubleshooting",
         "pages": [
+          "troubleshooting/start",
           "troubleshooting/crash-or-wont-start",
           "troubleshooting/display-mode",
           "troubleshooting/anti-cheat",
